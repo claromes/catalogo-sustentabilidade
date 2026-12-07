@@ -1,0 +1,5 @@
+docs/Resumo_Projeto_PCI_WebAPI.pdf
+
+.venv/
+__pycache__/
+*.egg-info/
