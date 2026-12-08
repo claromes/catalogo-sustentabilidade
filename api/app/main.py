@@ -1,13 +1,13 @@
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Path, Query
 from pydantic import BaseModel
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.database import get_engine
 from app.models import Resource
-from app.schemas import ResourcePage
+from app.schemas import ResourcePage, ResourceResponse
 
 
 class HealthStatus(BaseModel):
@@ -32,6 +32,7 @@ def list_resources(
     keyword: Annotated[str, Query(alias="q", description="Busca literal no título ou na descrição, sem distinguir maiúsculas de minúsculas.")] = "",
 ) -> ResourcePage:
     """Combina os filtros informados e lista os recursos ordenados por título e ID"""
+
     filters = []
     if topic:
         filters.append(Resource.topic == topic)
@@ -60,3 +61,18 @@ def list_resources(
         )
         items = session.scalars(query).all()
         return ResourcePage(items=items, total=total, page=page, page_size=page_size)
+
+
+@app.get(
+    "/api/recursos/{id}",
+    tags=["Recursos"],
+    responses={404: {"description": "Recurso não encontrado."}},
+)
+def get_resource(resource_id: Annotated[int, Path(alias="id", ge=1)]) -> ResourceResponse:
+    """Exibe os metadados de um recurso do catálogo"""
+    
+    with Session(get_engine()) as session:
+        resource = session.get(Resource, resource_id)
+        if resource is None:
+            raise HTTPException(status_code=404, detail="Recurso não encontrado.")
+        return ResourceResponse.model_validate(resource)
