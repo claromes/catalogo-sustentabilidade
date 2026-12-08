@@ -1,7 +1,25 @@
+import { useEffect, useState } from "react";
 import govbrLogo from "../assets/govbr.webp";
 import contrastIcon from "@fortawesome/fontawesome-free/svgs/solid/adjust.svg";
 
 export default function SiteHeader() {
+  const [highContrast, setHighContrast] = useState(() => {
+    try {
+      return localStorage.getItem("highContrast") === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("high-contrast", highContrast);
+    try {
+      localStorage.setItem("highContrast", String(highContrast));
+    } catch {
+      // The current session remains usable when storage is unavailable.
+    }
+  }, [highContrast]);
+
   return (
     <header className="br-header catalog-header">
       <div className="container-lg">
@@ -20,8 +38,10 @@ export default function SiteHeader() {
               Acessibilidade
             </a>
             <span className="br-divider vertical" aria-hidden="true" />
-            <button className="br-button circle small catalog-contrast" type="button" disabled
-              aria-label="Alto contraste" title="Alto contraste">
+            <button className="br-button circle small catalog-contrast" type="button"
+              onClick={() => setHighContrast((current) => !current)} aria-pressed={highContrast}
+              aria-label={highContrast ? "Desativar alto contraste" : "Ativar alto contraste"}
+              title={highContrast ? "Desativar alto contraste" : "Ativar alto contraste"}>
               <span aria-hidden="true" style={{ maskImage: `url("${contrastIcon}")` }} />
             </button>
           </div>

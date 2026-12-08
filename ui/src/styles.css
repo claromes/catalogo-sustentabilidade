@@ -17,12 +17,6 @@
   gap: 0.25rem;
 }
 
-.catalog-header-actions .br-button:disabled {
-  color: var(--blue-warm-vivid-70);
-  opacity: 1;
-  cursor: default;
-}
-
 .catalog-header-actions .catalog-accessibility {
   padding-inline: 0.5rem;
   font-size: var(--font-size-scale-base);
@@ -357,4 +351,100 @@
 .site-footer a:focus-visible {
   outline: 3px solid var(--gold-vivid-20);
   outline-offset: 3px;
+}
+
+.high-contrast {
+  color-scheme: dark;
+  background: #000;
+}
+
+.high-contrast body,
+.high-contrast .br-header,
+.high-contrast .br-footer,
+.high-contrast .catalog,
+.high-contrast .catalog-list .br-item,
+.high-contrast .catalog-filters select,
+.high-contrast .catalog-filters .br-input input,
+.high-contrast .br-message {
+  background: #000;
+  color: #fff;
+}
+
+.high-contrast .header-title,
+.high-contrast .header-sign,
+.high-contrast .catalog-intro h1,
+.high-contrast .catalog-intro p,
+.high-contrast .resource-metadata,
+.high-contrast .br-breadcrumb .crumb[aria-current="page"] > span,
+.high-contrast .br-pagination,
+.high-contrast .br-message .content {
+  color: #fff;
+}
+
+.high-contrast a,
+.high-contrast .catalog .br-breadcrumb .crumb > a:not(.br-button),
+.high-contrast .catalog-header-actions .catalog-accessibility,
+.high-contrast .br-pagination .page,
+.high-contrast .catalog-contrast,
+.high-contrast .site-footer a {
+  color: #ff0;
+}
+
+.high-contrast .catalog-header .header-title,
+.high-contrast .catalog-header .header-sign {
+  color: #fff;
+}
+
+.high-contrast .catalog-header .header-logo img {
+  filter: brightness(0) invert(1);
+}
+
+.high-contrast .catalog .br-breadcrumb .crumb > .icon,
+.high-contrast .br-pagination .br-button img {
+  filter: brightness(0) invert(1);
+}
+
+.high-contrast .breadcrumb-home-icon {
+  background: #ff0;
+}
+
+.high-contrast .catalog-filters :is(input, select),
+.high-contrast .filter-actions .br-button,
+.high-contrast .topic-tag,
+.high-contrast .br-pagination .page.active {
+  border: 1px solid #fff;
+}
+
+.high-contrast .catalog-filters input::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+.high-contrast .filter-actions .br-button,
+.high-contrast .br-pagination .page.active,
+.high-contrast .topic-tag {
+  background: #000;
+  color: #ff0;
+}
+
+.high-contrast .topic-tag img {
+  filter: brightness(0) saturate(100%) invert(95%) sepia(100%) saturate(3000%) hue-rotate(0deg);
+}
+
+.high-contrast :is(a, button, input, select):focus-visible {
+  outline: 3px solid #ff0;
+  outline-offset: 3px;
+}
+
+.high-contrast .br-loading {
+  --loading-indetermined-color: #ff0;
+}
+
+@media (forced-colors: active) {
+  .catalog-contrast span,
+  .breadcrumb-home-icon,
+  .external-link-icon {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
 }
