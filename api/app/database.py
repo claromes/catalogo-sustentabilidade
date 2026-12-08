@@ -1,11 +1,14 @@
 import os
 from functools import lru_cache
+from pathlib import Path
 
+from dotenv import load_dotenv
 from sqlalchemy import URL, Engine, create_engine
 
 
 @lru_cache(maxsize=1)
 def get_engine() -> Engine:
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
     database_url = URL.create(
         drivername="postgresql+psycopg",
         username=os.environ["POSTGRES_USER"],
