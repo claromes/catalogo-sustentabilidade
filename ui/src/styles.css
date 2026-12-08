@@ -1,0 +1,34 @@
+.catalog {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-top: 4px solid var(--blue-warm-vivid-70);
+}
+
+.catalog h1 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.catalog-list {
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-list .br-item {
+  padding: 1rem 0;
+  border-top: 1px solid var(--gray-20);
+}
+
+.catalog-list h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.catalog-list p {
+  margin: 0.5rem 0 0;
+}
+
+.resource-metadata {
+  color: var(--gray-70);
+}

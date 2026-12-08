@@ -5,3 +5,6 @@ docs/NOTES.md
 __pycache__/
 *.egg-info/
 .env
+
+ui/node_modules/
+ui/dist/
