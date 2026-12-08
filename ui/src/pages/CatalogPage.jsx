@@ -2,14 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { fetchResources } from "../api/resources.js";
 
-const topicLabels = {
-  agua: "Água",
-  biodiversidade: "Biodiversidade",
-  clima: "Clima",
-  energia: "Energia",
-  residuos: "Resíduos",
-};
-const formatLabels = { diagrama: "Diagrama", texto: "Texto", video: "Vídeo" };
+import { formatLabels, topicLabels } from "../resourceLabels.js";
 
 export default function CatalogPage() {
   const [params, setParams] = useSearchParams();
@@ -115,7 +108,11 @@ function CatalogResults({ query }) {
           <ul className="br-list catalog-list">
             {page.itens.map((resource) => (
               <li key={resource.id} className="br-item">
-                <h2><a href={resource.link}>{resource.titulo}</a></h2>
+                <h2>
+                  <Link to={{ pathname: `/recursos/${resource.id}`, search: query }}>
+                    {resource.titulo}
+                  </Link>
+                </h2>
                 <p>{resource.descricao}</p>
                 <p className="resource-metadata">
                   {topicLabels[resource.tema] ?? resource.tema} · {formatLabels[resource.formato] ?? resource.formato} · {resource.idade_min} a {resource.idade_max} anos
