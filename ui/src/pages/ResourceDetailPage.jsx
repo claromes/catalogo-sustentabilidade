@@ -49,7 +49,7 @@ function ResourceDetail({ id }) {
             <dt>Licença</dt>
             <dd>{resource.licenca}</dd>
           </dl>
-          <a href={resource.link}>Acessar o material original - {resource.titulo}</a>
+          <a href={resource.link}>Acessar o material original <i class="fa-solid fa-arrow-up-right-from-square"></i> - {resource.titulo}</a>
         </article>
       )}
     </main>
