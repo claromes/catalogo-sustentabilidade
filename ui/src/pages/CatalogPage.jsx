@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import Breadcrumb from "../components/Breadcrumb.jsx";
 import { fetchResources } from "../api/resources.js";
 
 import { formatLabels, topicLabels } from "../resourceLabels.js";
@@ -35,6 +36,7 @@ export default function CatalogPage() {
 
   return (
     <main className="container-lg catalog">
+      <Breadcrumb />
       <h1>Catálogo de recursos educacionais sobre sustentabilidade</h1>
       <form className="catalog-filters" role="search" onSubmit={applyFilters}>
         <div className="br-input">
@@ -97,7 +99,7 @@ function CatalogResults({ query }) {
           <div className="content">Não foi possível carregar o catálogo. Tente recarregar a página.</div>
         </div>
       ) : !page ? (
-        <p role="status"><span className="br-loading small" aria-hidden="true" /> Carregando recursos…</p>
+        <p role="status"><span className="br-loading small" aria-hidden="true" /></p>
       ) : page.itens.length === 0 ? (
         page.total > 0 ? (
           <p>Esta página não contém recursos. <Link to={pageLink(1)}>Voltar à primeira página</Link></p>
