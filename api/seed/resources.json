@@ -1,0 +1,102 @@
+[
+  {
+    "title": "O ciclo da água",
+    "description": "Diagrama do USGS em português que mostra por onde a água circula e como as atividades humanas afetam seu armazenamento e sua qualidade.",
+    "topic": "agua",
+    "format": "diagrama",
+    "min_age": 11,
+    "max_age": 15,
+    "url": "https://www.usgs.gov/media/images/o-ciclo-da-agua-water-cycle-portuguese-png",
+    "license": "Domínio público"
+  },
+  {
+    "title": "Semana da Água: como economizar no dia a dia",
+    "description": "Vídeo curto da EBC que apresenta a economia de água como uma prática do cotidiano.",
+    "topic": "agua",
+    "format": "video",
+    "min_age": 9,
+    "max_age": 13,
+    "url": "https://commons.wikimedia.org/wiki/File:Semana_da_%C3%81gua_-_2.webm",
+    "license": "CC BY 3.0"
+  },
+  {
+    "title": "ONU: o mundo enfrenta uma crise de água",
+    "description": "Vídeo que relaciona a crise da água ao acesso ao saneamento, à poluição e às mudanças climáticas.",
+    "topic": "agua",
+    "format": "video",
+    "min_age": 13,
+    "max_age": 17,
+    "url": "https://commons.wikimedia.org/wiki/File:ONU-_mundo_enfrenta_uma_crise_de_%C3%A1gua_e_precisa_reagir.webm",
+    "license": "CC BY 3.0"
+  },
+  {
+    "title": "Como funciona o efeito estufa",
+    "description": "Diagrama em português para acompanhar o caminho da radiação solar e do calor entre a superfície terrestre e a atmosfera.",
+    "topic": "clima",
+    "format": "diagrama",
+    "min_age": 11,
+    "max_age": 15,
+    "url": "https://commons.wikimedia.org/wiki/File:Efeito_estufa.PNG",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "title": "Ciclo do carbono",
+    "description": "Diagrama em português que representa a circulação do carbono entre a atmosfera, os oceanos, os seres vivos e o solo.",
+    "topic": "clima",
+    "format": "diagrama",
+    "min_age": 13,
+    "max_age": 17,
+    "url": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_pt.svg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Energia eólica",
+    "description": "Leitura de referência sobre o aproveitamento dos ventos na geração de eletricidade, com exemplos de tecnologias e impactos.",
+    "topic": "energia",
+    "format": "texto",
+    "min_age": 13,
+    "max_age": 17,
+    "url": "https://pt.wikipedia.org/wiki/Energia_e%C3%B3lica",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Energia solar",
+    "description": "Leitura de referência para comparar o uso da luz do Sol na geração de eletricidade e no aquecimento.",
+    "topic": "energia",
+    "format": "texto",
+    "min_age": 13,
+    "max_age": 17,
+    "url": "https://pt.wikipedia.org/wiki/Energia_solar",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Reciclagem",
+    "description": "Leitura de referência sobre o reaproveitamento de materiais e as diferenças entre reciclar e reutilizar.",
+    "topic": "residuos",
+    "format": "texto",
+    "min_age": 12,
+    "max_age": 16,
+    "url": "https://pt.wikipedia.org/wiki/Reciclagem",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "title": "Reciclagem de plásticos na prática",
+    "description": "Entrevista do programa Conexão Ciência sobre como um laboratório da Embrapa aproveita plásticos usados.",
+    "topic": "residuos",
+    "format": "video",
+    "min_age": 13,
+    "max_age": 17,
+    "url": "https://commons.wikimedia.org/wiki/File:Reciclagem_Pl%C3%A1sticos.webm",
+    "license": "CC BY 3.0"
+  },
+  {
+    "title": "Biodiversidade",
+    "description": "Leitura de referência sobre a variedade de genes, espécies e ecossistemas e por que ela importa para a conservação.",
+    "topic": "biodiversidade",
+    "format": "texto",
+    "min_age": 13,
+    "max_age": 17,
+    "url": "https://pt.wikipedia.org/wiki/Biodiversidade",
+    "license": "CC BY-SA 4.0"
+  }
+]
