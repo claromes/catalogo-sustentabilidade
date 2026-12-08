@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Breadcrumb from "../components/Breadcrumb.jsx";
+import LoadingIndicator from "../components/LoadingIndicator.jsx";
 import { fetchResource } from "../api/resources.js";
 import { formatLabels, topicLabels } from "../resourceLabels.js";
 
@@ -32,7 +33,7 @@ function ResourceDetail({ id }) {
       {errorMessage ? (
         <div className="br-message danger" role="alert"><div className="content">{errorMessage}</div></div>
       ) : !resource ? (
-        <p role="status"></p>
+        <LoadingIndicator />
       ) : (
         <article>
           <h1>{resource.titulo}</h1>
