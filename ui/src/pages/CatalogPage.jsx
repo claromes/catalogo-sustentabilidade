@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import { fetchResources } from "../api/resources.js";
 
 const topicLabels = {
@@ -11,25 +12,93 @@ const topicLabels = {
 const formatLabels = { diagrama: "Diagrama", texto: "Texto", video: "Vídeo" };
 
 export default function CatalogPage() {
+  const [params, setParams] = useSearchParams();
+  const keyword = params.get("q") ?? "";
+  const topic = params.get("tema") ?? "";
+  const format = params.get("formato") ?? "";
+  const [draft, setDraft] = useState({ keyword, topic, format });
+
+  useEffect(() => {
+    setDraft({ keyword, topic, format });
+  }, [keyword, topic, format]);
+
+  function applyFilters(event) {
+    event.preventDefault();
+    const next = new URLSearchParams(params);
+    for (const [name, value] of [["q", draft.keyword.trim()], ["tema", draft.topic], ["formato", draft.format]]) {
+      if (value) next.set(name, value);
+      else next.delete(name);
+    }
+    next.delete("pagina");
+    setParams(next);
+  }
+
+  function clearFilters() {
+    const next = new URLSearchParams(params);
+    for (const name of ["q", "tema", "formato", "pagina"]) next.delete(name);
+    setDraft({ keyword: "", topic: "", format: "" });
+    setParams(next);
+  }
+
+  return (
+    <main className="container-lg catalog">
+      <h1>Catálogo de recursos educacionais sobre sustentabilidade</h1>
+      <form className="catalog-filters" role="search" onSubmit={applyFilters}>
+        <div className="br-input">
+          <label htmlFor="keyword">Palavra-chave</label>
+          <input id="keyword" type="search" value={draft.keyword}
+            onChange={(event) => setDraft({ ...draft, keyword: event.target.value })} />
+        </div>
+        <div>
+          <label htmlFor="topic">Tema</label>
+          <select id="topic" value={draft.topic}
+            onChange={(event) => setDraft({ ...draft, topic: event.target.value })}>
+            <option value="">Todos os temas</option>
+            {Object.entries(topicLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="format">Formato</label>
+          <select id="format" value={draft.format}
+            onChange={(event) => setDraft({ ...draft, format: event.target.value })}>
+            <option value="">Todos os formatos</option>
+            {Object.entries(formatLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
+        <div className="filter-actions">
+          <button className="br-button primary" type="submit">Aplicar filtros</button>
+          <button className="br-button secondary" type="button" onClick={clearFilters}>Limpar filtros</button>
+        </div>
+      </form>
+      <CatalogResults key={params.toString()} query={params.toString()} />
+    </main>
+  );
+}
+
+function CatalogResults({ query }) {
   const [page, setPage] = useState(null);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchResources(controller.signal)
+    fetchResources(query, controller.signal)
       .then(setPage)
       .catch(() => {
         if (!controller.signal.aborted) setHasError(true);
       });
 
     return () => controller.abort();
-  }, []);
+  }, [query]);
+
+  function pageLink(number) {
+    const next = new URLSearchParams(query);
+    next.set("pagina", String(number));
+    return "?" + next.toString();
+  }
 
   return (
-    <main className="container-lg catalog">
-      <h1>Catálogo de recursos educacionais sobre sustentabilidade</h1>
-
+    <>
       {hasError ? (
         <div className="br-message danger" role="alert">
           <div className="content">Não foi possível carregar o catálogo. Tente recarregar a página.</div>
@@ -37,7 +106,9 @@ export default function CatalogPage() {
       ) : !page ? (
         <p role="status"><span className="br-loading small" aria-hidden="true" /> Carregando recursos…</p>
       ) : page.itens.length === 0 ? (
-        <p role="status">Nenhum recurso encontrado.</p>
+        page.total > 0 ? (
+          <p>Esta página não contém recursos. <Link to={pageLink(1)}>Voltar à primeira página</Link></p>
+        ) : <p role="status">Nenhum recurso encontrado.</p>
       ) : (
         <>
           <p role="status">Exibindo {page.itens.length} de {page.total} recursos.</p>
@@ -52,8 +123,15 @@ export default function CatalogPage() {
               </li>
             ))}
           </ul>
+          {page.total > page.por_pagina && (
+            <nav className="catalog-pagination" aria-label="Paginação de recursos">
+              {page.pagina > 1 && <Link to={pageLink(page.pagina - 1)}>Página anterior</Link>}
+              <span aria-current="page">Página {page.pagina} de {Math.ceil(page.total / page.por_pagina)}</span>
+              {page.pagina * page.por_pagina < page.total && <Link to={pageLink(page.pagina + 1)}>Próxima página</Link>}
+            </nav>
+          )}
         </>
       )}
-    </main>
+    </>
   );
 }

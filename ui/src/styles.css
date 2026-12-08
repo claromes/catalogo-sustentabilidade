@@ -32,3 +32,33 @@
 .resource-metadata {
   color: var(--gray-70);
 }
+
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.catalog-filters select {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--gray-60);
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+}
+
+.filter-actions,
+.catalog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.filter-actions {
+  grid-column: 1 / -1;
+}
