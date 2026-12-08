@@ -1,6 +1,7 @@
 import "./SiteHeader.css";
 import { useEffect, useState } from "react";
 import govbrLogo from "../assets/govbr.webp";
+import githubIcon from "@fortawesome/fontawesome-free/svgs/brands/github.svg";
 import contrastIcon from "@fortawesome/fontawesome-free/svgs/solid/adjust.svg";
 
 export default function SiteHeader() {
@@ -43,8 +44,13 @@ export default function SiteHeader() {
               onClick={() => setHighContrast((current) => !current)} aria-pressed={highContrast}
               aria-label={highContrast ? "Desativar alto contraste" : "Ativar alto contraste"}
               title={highContrast ? "Desativar alto contraste" : "Ativar alto contraste"}>
-              <span aria-hidden="true" style={{ maskImage: `url("${contrastIcon}")` }} />
+              <span className="catalog-header-icon" aria-hidden="true" style={{ maskImage: `url("${contrastIcon}")` }} />
             </button>
+            <a className="br-button circle small catalog-github"
+              href="https://github.com/claromes/catalogo-sustentabilidade" target="_blank" rel="noopener noreferrer"
+              aria-label="Repositório no GitHub (abre em nova aba)" title="Repositório no GitHub">
+              <span className="catalog-header-icon" aria-hidden="true" style={{ maskImage: `url("${githubIcon}")` }} />
+            </a>
           </div>
         </div>
         <div className="header-bottom my-3">

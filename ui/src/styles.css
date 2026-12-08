@@ -54,6 +54,7 @@
 .high-contrast .catalog-header-actions .catalog-accessibility,
 .high-contrast .br-pagination .page,
 .high-contrast .catalog-contrast,
+.high-contrast .catalog-github,
 .high-contrast .site-footer a {
   color: #ff0;
 }
@@ -109,7 +110,7 @@
 }
 
 @media (forced-colors: active) {
-  .catalog-contrast span,
+  .catalog-header-icon,
   .breadcrumb-home-icon,
   .external-link-icon {
     background: ButtonText;

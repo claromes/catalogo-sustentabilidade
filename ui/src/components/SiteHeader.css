@@ -23,7 +23,7 @@
   color: var(--blue-warm-vivid-70);
 }
 
-.catalog-contrast span {
+.catalog-header-icon {
   width: 1rem;
   height: 1rem;
   background: currentColor;
