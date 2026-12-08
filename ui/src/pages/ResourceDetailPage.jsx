@@ -1,3 +1,4 @@
+import "./ResourceDetailPage.css";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import externalLinkIcon from "@fortawesome/fontawesome-free/svgs/solid/external-link-alt.svg";

@@ -1,3 +1,4 @@
+import "./SiteFooter.css";
 import govbrLogo from "../assets/govbr.webp";
 import accessInformationLogo from "../assets/access-information.png";
 import { footerLinks } from "./footerLinks.js";

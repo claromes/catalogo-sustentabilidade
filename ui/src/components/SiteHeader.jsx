@@ -1,3 +1,4 @@
+import "./SiteHeader.css";
 import { useEffect, useState } from "react";
 import govbrLogo from "../assets/govbr.webp";
 import contrastIcon from "@fortawesome/fontawesome-free/svgs/solid/adjust.svg";

@@ -1,3 +1,4 @@
+import "./Breadcrumb.css";
 import { useLayoutEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import nextIcon from "@fortawesome/fontawesome-free/svgs/solid/chevron-right.svg";

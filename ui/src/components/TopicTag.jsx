@@ -1,3 +1,4 @@
+import "./TopicTag.css";
 import waterIcon from "@fortawesome/fontawesome-free/svgs/solid/tint.svg";
 import biodiversityIcon from "@fortawesome/fontawesome-free/svgs/solid/leaf.svg";
 import climateIcon from "@fortawesome/fontawesome-free/svgs/solid/cloud-sun.svg";

@@ -1,3 +1,4 @@
+import "./CatalogPage.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import Breadcrumb from "../components/Breadcrumb.jsx";

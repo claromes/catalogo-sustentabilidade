@@ -1,0 +1,55 @@
+.catalog .br-breadcrumb {
+  width: 100%;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-scale-4x);
+}
+
+.catalog .br-breadcrumb .crumb-list {
+  flex-wrap: wrap;
+  row-gap: var(--spacing-scale-half);
+}
+
+.catalog .br-breadcrumb .crumb > .icon {
+  margin-left: 4px;
+  margin-right: 4px;  
+}
+
+.catalog .br-breadcrumb .crumb[aria-current="page"] > span {
+  color: var(--gray-70);
+}
+
+.catalog .br-breadcrumb .crumb > a:not(.br-button) {
+  color: var(--blue-warm-vivid-70);
+}
+
+.catalog .br-breadcrumb .crumb a:not(.br-button) {
+  max-width: min(20rem, calc(100vw - 8rem));
+}
+
+.breadcrumb-home-icon {
+  width: 1rem;
+  height: 1rem;
+  background: var(--interactive);
+  mask: url("@fortawesome/fontawesome-free/svgs/solid/home.svg") center / contain no-repeat;
+}
+
+@media (max-width: 575px) {
+  .catalog .br-breadcrumb .crumb-list {
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .catalog .br-breadcrumb .crumb {
+    flex-shrink: 0;
+  }
+
+  .catalog .br-breadcrumb .crumb > span,
+  .catalog .br-breadcrumb .crumb a:not(.br-button) {
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+

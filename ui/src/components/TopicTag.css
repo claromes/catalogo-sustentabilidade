@@ -1,0 +1,18 @@
+.topic-tag {
+  gap: 0.4rem;
+  color: var(--color-dark);
+}
+
+.topic-tag img {
+  width: 0.9rem;
+  height: 0.9rem;
+  filter: brightness(0) invert(1);
+}
+
+.topic-tag--water { background: var(--blue-warm-vivid-40); }
+.topic-tag--biodiversity { background: var(--green-cool-vivid-40); }
+.topic-tag--climate { background: var(--cyan-vivid-40); }
+.topic-tag--energy { background: var(--orange-warm-vivid-40); }
+.topic-tag--waste { background: var(--violet-vivid-40); }
+.topic-tag--default { background: var(--gray-40); }
+

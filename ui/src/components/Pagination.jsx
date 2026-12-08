@@ -1,3 +1,4 @@
+import "./Pagination.css";
 import { Link } from "react-router";
 import previousIcon from "@fortawesome/fontawesome-free/svgs/solid/angle-left.svg";
 import nextIcon from "@fortawesome/fontawesome-free/svgs/solid/angle-right.svg";
