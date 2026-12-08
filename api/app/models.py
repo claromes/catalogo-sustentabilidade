@@ -1,4 +1,4 @@
-from sqlalchemy import CheckConstraint, Identity, Text
+from sqlalchemy import CheckConstraint, Identity, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -10,6 +10,7 @@ class Resource(Base):
     __tablename__ = "resources"
     __table_args__ = (
         CheckConstraint("min_age >= 0 AND max_age >= min_age", name="ck_resources_age_range"),
+        UniqueConstraint("url", name="uq_resources_url"),
     )
 
     id: Mapped[int] = mapped_column(Identity(), primary_key=True)
