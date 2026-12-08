@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import LoadingIndicator from "../components/LoadingIndicator.jsx";
+import Pagination from "../components/Pagination.jsx";
+import TopicTag from "../components/TopicTag.jsx";
 import { fetchResources } from "../api/resources.js";
 
 import { formatLabels, topicLabels } from "../resourceLabels.js";
@@ -121,18 +123,12 @@ function CatalogResults({ query }) {
                 </h2>
                 <p>{resource.descricao}</p>
                 <p className="resource-metadata">
-                  {topicLabels[resource.tema] ?? resource.tema} · {formatLabels[resource.formato] ?? resource.formato} · {resource.idade_min} a {resource.idade_max} anos
+                  <TopicTag topic={resource.tema} /> · {formatLabels[resource.formato] ?? resource.formato} · {resource.idade_min} a {resource.idade_max} anos
                 </p>
               </li>
             ))}
           </ul>
-          {page.total > page.por_pagina && (
-            <nav className="catalog-pagination" aria-label="Paginação de recursos">
-              {page.pagina > 1 && <Link to={pageLink(page.pagina - 1)}>Página anterior</Link>}
-              <span aria-current="page">Página {page.pagina} de {Math.ceil(page.total / page.por_pagina)}</span>
-              {page.pagina * page.por_pagina < page.total && <Link to={pageLink(page.pagina + 1)}>Próxima página</Link>}
-            </nav>
-          )}
+          <Pagination page={page.pagina} pageSize={page.por_pagina} total={page.total} query={query} />
         </>
       )}
     </>

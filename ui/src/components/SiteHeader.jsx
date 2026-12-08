@@ -11,7 +11,7 @@ export default function SiteHeader() {
             </a>
             <span className="br-divider vertical" aria-hidden="true" />
             <a className="header-sign" href="https://www.gov.br/mcti/pt-br">
-              Ministério do Desenvolvimento, Indústria, Comércio e Serviços
+              Ministério da Ciência, Tecnologia e Inovação
             </a>
           </div>
         </div>

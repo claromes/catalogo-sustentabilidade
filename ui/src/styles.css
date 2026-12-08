@@ -187,3 +187,46 @@
     white-space: nowrap;
   }
 }
+
+.catalog .br-pagination {
+  margin-top: 1.5rem;
+  gap: 0.75rem;
+}
+
+.catalog .br-pagination ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.5rem;
+}
+
+.catalog .br-pagination a {
+  text-decoration: none;
+}
+
+.catalog .br-pagination .br-button img {
+  width: 0.65rem;
+  height: 1rem;
+}
+
+.catalog .br-pagination button:disabled img {
+  opacity: 0.4;
+}
+
+.topic-tag {
+  gap: 0.4rem;
+  color: var(--color-dark);
+  vertical-align: middle;
+}
+
+.topic-tag img {
+  width: 0.9rem;
+  height: 0.9rem;
+  filter: brightness(0) invert(1);
+}
+
+.topic-tag--water { background: var(--blue-warm-vivid-40); }
+.topic-tag--biodiversity { background: var(--green-cool-vivid-40); }
+.topic-tag--climate { background: var(--cyan-vivid-40); }
+.topic-tag--energy { background: var(--orange-warm-vivid-40); }
+.topic-tag--waste { background: var(--violet-vivid-40); }
+.topic-tag--default { background: var(--gray-40); }

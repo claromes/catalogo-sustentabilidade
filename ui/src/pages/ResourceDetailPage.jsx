@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import LoadingIndicator from "../components/LoadingIndicator.jsx";
+import TopicTag from "../components/TopicTag.jsx";
 import { fetchResource } from "../api/resources.js";
-import { formatLabels, topicLabels } from "../resourceLabels.js";
+import { formatLabels } from "../resourceLabels.js";
 
 export default function ResourceDetailPage() {
   const { id } = useParams();
@@ -40,7 +41,7 @@ function ResourceDetail({ id }) {
           <p>{resource.descricao}</p>
           <dl>
             <dt>Tema</dt>
-            <dd>{topicLabels[resource.tema] ?? resource.tema}</dd>
+            <dd><TopicTag topic={resource.tema} /></dd>
             <dt>Formato</dt>
             <dd>{formatLabels[resource.formato] ?? resource.formato}</dd>
             <dt>Faixa etária sugerida</dt>
