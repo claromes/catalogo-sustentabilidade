@@ -1,4 +1,5 @@
 .catalog {
+  overflow-wrap: anywhere;
   max-width: 64rem;
   margin: 0 auto;
   padding: clamp(1.25rem, 4vw, 3rem);
@@ -61,4 +62,30 @@
 
 .filter-actions {
   grid-column: 1 / -1;
+}
+
+.catalog a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.catalog :is(a, button, input, select):focus-visible {
+  --focus: var(--blue-warm-vivid-70);
+  --focus-color: var(--focus);
+  --focus-style: solid;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  outline: var(--focus-width) var(--focus-style) var(--focus);
+  outline-offset: 3px;
+  scroll-margin-block: 0.75rem;
+}
+
+@media (max-width: 30rem) {
+  .catalog-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-actions .br-button {
+    width: 100%;
+  }
 }
