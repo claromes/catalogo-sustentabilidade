@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import externalLinkIcon from "@fortawesome/fontawesome-free/svgs/solid/external-link-alt.svg";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import LoadingIndicator from "../components/LoadingIndicator.jsx";
 import TopicTag from "../components/TopicTag.jsx";
@@ -49,7 +50,12 @@ function ResourceDetail({ id }) {
             <dt>Licença</dt>
             <dd>{resource.licenca}</dd>
           </dl>
-          <a href={resource.link}>Acessar o material original <i class="fa-solid fa-arrow-up-right-from-square"></i> - {resource.titulo}</a>
+          <a href={resource.link} target="_blank" rel="noopener noreferrer"
+            aria-label="Acessar o material original (abre em nova aba)">
+            Acessar o material original{" "}
+            <span className="external-link-icon" aria-hidden="true"
+              style={{ maskImage: `url("${externalLinkIcon}")` }} />
+          </a>
         </article>
       )}
     </main>

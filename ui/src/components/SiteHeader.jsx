@@ -1,4 +1,5 @@
 import govbrLogo from "../assets/govbr.webp";
+import contrastIcon from "@fortawesome/fontawesome-free/svgs/solid/adjust.svg";
 
 export default function SiteHeader() {
   return (
@@ -13,6 +14,16 @@ export default function SiteHeader() {
             <a className="header-sign" href="https://www.gov.br/mcti/pt-br">
               Ministério da Ciência, Tecnologia e Inovação
             </a>
+          </div>
+          <div className="header-actions catalog-header-actions">
+            <a className="catalog-accessibility" href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/acessibilidade-digital">
+              Acessibilidade
+            </a>
+            <span className="br-divider vertical" aria-hidden="true" />
+            <button className="br-button circle small catalog-contrast" type="button" disabled
+              aria-label="Alto contraste" title="Alto contraste">
+              <span aria-hidden="true" style={{ maskImage: `url("${contrastIcon}")` }} />
+            </button>
           </div>
         </div>
         <div className="header-bottom my-3">

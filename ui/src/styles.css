@@ -13,6 +13,31 @@
   height: var(--header-logo-size);
 }
 
+.catalog-header-actions {
+  gap: 0.25rem;
+}
+
+.catalog-header-actions .br-button:disabled {
+  color: var(--blue-warm-vivid-70);
+  opacity: 1;
+  cursor: default;
+}
+
+.catalog-header-actions .catalog-accessibility {
+  padding-inline: 0.5rem;
+  font-size: var(--font-size-scale-base);
+  color: var(--blue-warm-vivid-70);
+}
+
+.catalog-contrast span {
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
 .catalog {
   overflow-wrap: anywhere;
   max-width: 64rem;
@@ -50,6 +75,10 @@
   list-style: none;
 }
 
+.catalog-result-count {
+  font-size: var(--font-size-scale-base);
+}
+
 .catalog-list .br-item {
   padding: 1rem 0;
   border-top: 1px solid var(--gray-20);
@@ -66,6 +95,7 @@
 
 .resource-metadata {
   color: var(--gray-70);
+  font-size: var(--font-size-scale-base);
 }
 
 .catalog-filters {
@@ -111,6 +141,17 @@
 .catalog a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+
+.external-link-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
 }
 
 .catalog :is(a, button, input, select):focus-visible {

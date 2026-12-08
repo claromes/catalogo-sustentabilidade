@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import LoadingIndicator from "../components/LoadingIndicator.jsx";
@@ -13,7 +13,16 @@ export default function CatalogPage() {
   const keyword = params.get("q") ?? "";
   const topic = params.get("tema") ?? "";
   const format = params.get("formato") ?? "";
+  const currentPage = params.get("pagina") ?? "1";
+  const previousPage = useRef(currentPage);
   const [draft, setDraft] = useState({ keyword, topic, format });
+
+  useLayoutEffect(() => {
+    if (previousPage.current !== currentPage) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      previousPage.current = currentPage;
+    }
+  }, [currentPage]);
 
   useEffect(() => {
     setDraft({ keyword, topic, format });
@@ -112,7 +121,7 @@ function CatalogResults({ query }) {
         ) : <p role="status">Nenhum recurso encontrado.</p>
       ) : (
         <>
-          <p role="status">Exibindo {page.itens.length} de {page.total} recursos</p>
+          <p className="catalog-result-count" role="status">Exibindo {page.itens.length} de {page.total} recursos</p>
           <ul className="br-list catalog-list">
             {page.itens.map((resource) => (
               <li key={resource.id} className="br-item">
