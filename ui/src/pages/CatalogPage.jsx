@@ -38,32 +38,35 @@ export default function CatalogPage() {
   return (
     <main className="container-lg catalog">
       <Breadcrumb />
-      <h1>Catálogo de recursos educacionais sobre sustentabilidade</h1>
+      <div className="catalog-intro">
+        <h1>Catálogo de recursos educacionais sobre sustentabilidade</h1>
+        <p>Encontre recursos educacionais sobre sustentabilidade, pesquise por palavra-chave e explore conteúdos por tema e formato.</p>
+      </div>
       <form className="catalog-filters" role="search" onSubmit={applyFilters}>
         <div className="br-input">
-          <label htmlFor="keyword">Palavra-chave</label>
-          <input id="keyword" type="search" value={draft.keyword}
+          <label htmlFor="keyword"></label>
+          <input placeholder="Palavra-chave" id="keyword" type="search" value={draft.keyword}
             onChange={(event) => setDraft({ ...draft, keyword: event.target.value })} />
         </div>
         <div>
-          <label htmlFor="topic">Tema</label>
+          <label htmlFor="topic"></label>
           <select id="topic" value={draft.topic}
             onChange={(event) => setDraft({ ...draft, topic: event.target.value })}>
-            <option value="">Todos os temas</option>
+            <option value="">Selecione o tema</option>
             {Object.entries(topicLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="format">Formato</label>
+          <label htmlFor="format"></label>
           <select id="format" value={draft.format}
             onChange={(event) => setDraft({ ...draft, format: event.target.value })}>
-            <option value="">Todos os formatos</option>
+            <option value="">Selecione o formato</option>
             {Object.entries(formatLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
         <div className="filter-actions">
-          <button className="br-button primary" type="submit">Aplicar filtros</button>
-          <button className="br-button secondary" type="button" onClick={clearFilters}>Limpar filtros</button>
+          <button className="br-button primary" type="submit"><span>Aplicar filtros</span></button>
+          <button className="br-button secondary" type="button" onClick={clearFilters}><span>Limpar filtros</span></button>
         </div>
       </form>
       <CatalogResults key={params.toString()} query={params.toString()} />
@@ -107,7 +110,7 @@ function CatalogResults({ query }) {
         ) : <p role="status">Nenhum recurso encontrado.</p>
       ) : (
         <>
-          <p role="status">Exibindo {page.itens.length} de {page.total} recursos.</p>
+          <p role="status">Exibindo {page.itens.length} de {page.total} recursos</p>
           <ul className="br-list catalog-list">
             {page.itens.map((resource) => (
               <li key={resource.id} className="br-item">

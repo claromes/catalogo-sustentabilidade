@@ -1,9 +1,23 @@
+.catalog-header .container-lg {
+  max-width: 64rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.catalog-header .header-logo a:hover {
+  background-image: none;
+}
+
+.catalog-header .header-logo img {
+  display: block;
+  width: auto;
+  height: var(--header-logo-size);
+}
+
 .catalog {
   overflow-wrap: anywhere;
   max-width: 64rem;
   margin: 0 auto;
   padding: clamp(1.25rem, 4vw, 3rem);
-  border-top: 4px solid var(--blue-warm-vivid-70);
 }
 
 .catalog-loading {
@@ -12,9 +26,23 @@
   min-height: 8rem;
 }
 
-.catalog h1 {
-  margin-top: 0;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+.catalog-intro {
+  margin-bottom: 2rem;
+}
+
+.catalog-intro h1 {
+  color: var(--blue-warm-vivid-80);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.catalog-intro p {
+  color: var(--gray-60);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .catalog-list {
@@ -29,7 +57,6 @@
 
 .catalog-list h2 {
   margin: 0 0 0.5rem;
-  font-size: 1.25rem;
 }
 
 .catalog-list p {
@@ -45,6 +72,11 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
+}
+
+.catalog-filters .br-input input {
+  margin-top: 0;
+  font: inherit;
 }
 
 .catalog-filters select {
@@ -68,6 +100,11 @@
 
 .filter-actions {
   grid-column: 1 / -1;
+}
+
+.filter-actions .br-button > span {
+  line-height: 1;
+  transform: translateY(-1px);
 }
 
 .catalog a {
