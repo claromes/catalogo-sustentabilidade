@@ -17,7 +17,7 @@ class HealthStatus(BaseModel):
 app = FastAPI(title="Catálogo de recursos educacionais sobre sustentabilidade")
 
 
-@app.get("/api/saude", tags=["Saúde"])
+@app.get("/api/health", tags=["Health"])
 async def check_health() -> HealthStatus:
 
     return HealthStatus()
