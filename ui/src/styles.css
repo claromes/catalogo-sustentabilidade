@@ -38,6 +38,11 @@
   color: #fff;
 }
 
+.high-contrast .catalog,
+.high-contrast .catalog-filters .br-input {
+  --color: #fff;
+}
+
 .high-contrast .header-title,
 .high-contrast .header-sign,
 .high-contrast .catalog-intro h1,
