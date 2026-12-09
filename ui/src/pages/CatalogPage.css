@@ -52,6 +52,11 @@
   margin-bottom: 4rem;
 }
 
+.catalog-filters label {
+  display: block;
+  margin-bottom: var(--spacing-scale-half);
+}
+
 .catalog-filters .br-input input {
   margin-top: 0;
   font: inherit;

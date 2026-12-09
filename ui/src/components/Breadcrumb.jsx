@@ -27,7 +27,9 @@ export default function Breadcrumb({ currentPage }) {
             <li key={index} className="crumb" data-active={isCurrent ? "active" : undefined}
               aria-current={isCurrent ? "page" : undefined}>
               <img className="icon" src={nextIcon} width="10" height="12" alt="" />
-              {isCurrent ? <span title={label}>{label}</span> : <Link to={{ pathname: "/", search }}>{label}</Link>}
+              {isCurrent ? <span title={label}>{label}</span> : (
+                <Link to={{ pathname: "/", search }} state={{ focusCatalog: true }}>{label}</Link>
+              )}
             </li>
           );
         })}

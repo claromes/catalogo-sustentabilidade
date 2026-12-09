@@ -1,5 +1,5 @@
 import "./ResourceDetailPage.css";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import externalLinkIcon from "@fortawesome/fontawesome-free/svgs/solid/external-link-alt.svg";
 import Breadcrumb from "../components/Breadcrumb.jsx";
@@ -16,6 +16,18 @@ export default function ResourceDetailPage() {
 function ResourceDetail({ id }) {
   const [resource, setResource] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const headingRef = useRef(null);
+  const heading = resource?.titulo ?? "Detalhe do recurso";
+
+  useLayoutEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const catalogTitle = document.title;
+    document.title = `${heading} | ${catalogTitle}`;
+    return () => { document.title = catalogTitle; };
+  }, [heading]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,14 +44,14 @@ function ResourceDetail({ id }) {
 
   return (
     <main className="container-lg catalog">
-      <Breadcrumb currentPage={resource?.titulo ?? "Detalhe do recurso"} />
+      <Breadcrumb currentPage={heading} />
+      <h1 ref={headingRef} tabIndex={-1}>{heading}</h1>
       {errorMessage ? (
         <div className="br-message danger" role="alert"><div className="content">{errorMessage}</div></div>
       ) : !resource ? (
         <LoadingIndicator />
       ) : (
         <article>
-          <h1>{resource.titulo}</h1>
           <p>{resource.descricao}</p>
           <dl>
             <dt>Tema</dt>

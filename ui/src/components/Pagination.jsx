@@ -22,7 +22,7 @@ export default function Pagination({ page, pageSize, total, query }) {
       <ul>
         <li>
           {page > 1 ? (
-            <Link className="br-button circle" to={pageLink(page - 1)} aria-label="Página anterior">
+            <Link className="br-button circle" to={pageLink(page - 1)} state={{ focusCatalog: true }} aria-label="Página anterior">
               <img src={previousIcon} alt="" />
             </Link>
           ) : (
@@ -37,13 +37,13 @@ export default function Pagination({ page, pageSize, total, query }) {
             {number === page ? (
               <span className="page active" aria-current="page" aria-label={`Página ${number}`}>{number}</span>
             ) : (
-              <Link className="page" to={pageLink(number)} aria-label={`Página ${number}`}>{number}</Link>
+              <Link className="page" to={pageLink(number)} state={{ focusCatalog: true }} aria-label={`Página ${number}`}>{number}</Link>
             )}
           </li>
         ))}
         <li>
           {page < pageCount ? (
-            <Link className="br-button circle" to={pageLink(page + 1)} aria-label="Próxima página">
+            <Link className="br-button circle" to={pageLink(page + 1)} state={{ focusCatalog: true }} aria-label="Próxima página">
               <img src={nextIcon} alt="" />
             </Link>
           ) : (

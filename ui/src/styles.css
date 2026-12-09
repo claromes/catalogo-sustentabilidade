@@ -10,7 +10,7 @@
   text-underline-offset: 0.15em;
 }
 
-.catalog :is(a, button, input, select):focus-visible {
+.catalog :is(a, button, input, select, h1):focus-visible {
   --focus: var(--blue-warm-vivid-70);
   --focus-color: var(--focus);
   --focus-style: solid;
@@ -100,7 +100,7 @@
   filter: brightness(0) saturate(100%) invert(95%) sepia(100%) saturate(3000%) hue-rotate(0deg);
 }
 
-.high-contrast :is(a, button, input, select):focus-visible {
+.high-contrast :is(a, button, input, select, h1):focus-visible {
   outline: 3px solid #ff0;
   outline-offset: 3px;
 }
