@@ -5,6 +5,8 @@ docs/NOTES.md
 __pycache__/
 *.egg-info/
 .env
+.pytest_cache/
+
 
 ui/node_modules/
 ui/dist/

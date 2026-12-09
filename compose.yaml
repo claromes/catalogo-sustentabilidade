@@ -1,10 +1,12 @@
+x-database-environment: &database-environment
+  POSTGRES_DB: ${POSTGRES_DB:-catalogo}
+  POSTGRES_USER: ${POSTGRES_USER:-catalogo}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-catalogo_local}
+
 services:
   db:
     image: postgres:17
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
-      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    environment: *database-environment
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -14,6 +16,46 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *database-environment
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - ./api:/api:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ui:
+    build: ./ui
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    ports:
+      - "127.0.0.1:${UI_PORT:-5173}:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - ./ui/src:/ui/src:ro
+      - ./ui/public:/ui/public:ro
+      - ./ui/tests:/ui/tests:ro
+      - ./ui/index.html:/ui/index.html:ro
+      - ./ui/vite.config.js:/ui/vite.config.js:ro
 
 volumes:
   postgres_data:
