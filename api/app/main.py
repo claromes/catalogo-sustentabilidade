@@ -1,13 +1,19 @@
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Path, Query
+from fastapi import FastAPI, HTTPException, Path, Query, Response
+from psycopg.errors import UniqueViolation
 from pydantic import BaseModel
-from sqlalchemy import func, or_, select
+from sqlalchemy import delete, func, insert, or_, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from sqlalchemy.sql.dml import Insert, Update
 
 from app.database import get_engine
 from app.models import Resource
-from app.schemas import ResourcePage, ResourceResponse
+from app.schemas import ResourceInput, ResourcePage, ResourceResponse
+
+
+ResourceId = Annotated[int, Path(alias="id", ge=1)]
 
 
 class HealthStatus(BaseModel):
@@ -68,11 +74,66 @@ def list_resources(
     tags=["Recursos"],
     responses={404: {"description": "Recurso não encontrado."}},
 )
-def get_resource(resource_id: Annotated[int, Path(alias="id", ge=1)]) -> ResourceResponse:
+def get_resource(resource_id: ResourceId) -> ResourceResponse:
     """Exibe os metadados de um recurso do catálogo"""
-    
+
     with Session(get_engine()) as session:
         resource = session.get(Resource, resource_id)
         if resource is None:
             raise HTTPException(status_code=404, detail="Recurso não encontrado.")
         return ResourceResponse.model_validate(resource)
+
+
+def save_resource(statement: Insert | Update, payload: ResourceInput) -> ResourceResponse:
+    try:
+        with Session(get_engine()) as session, session.begin():
+            resource = session.scalars(
+                statement.values(payload.model_dump(mode="json", by_alias=False)).returning(Resource)
+            ).one_or_none()
+            if resource is None:
+                raise HTTPException(status_code=404, detail="Recurso não encontrado.")
+            return ResourceResponse.model_validate(resource)
+    except IntegrityError as error:
+        # The link is the only unique field supplied by the caller.
+        if isinstance(error.orig, UniqueViolation):
+            raise HTTPException(status_code=409, detail="Já existe um recurso com este link.") from error
+        raise
+
+
+@app.post(
+    "/api/recursos",
+    tags=["Recursos"],
+    status_code=201,
+    responses={409: {"description": "Link já cadastrado."}},
+)
+def create_resource(payload: ResourceInput, response: Response) -> ResourceResponse:
+    """Cria um recurso do catálogo"""
+    resource = save_resource(insert(Resource), payload)
+    response.headers["Location"] = f"/api/recursos/{resource.id}"
+    return resource
+
+
+@app.put(
+    "/api/recursos/{id}",
+    tags=["Recursos"],
+    responses={404: {"description": "Recurso não encontrado."}, 409: {"description": "Link já cadastrado."}},
+)
+def replace_resource(resource_id: ResourceId, payload: ResourceInput) -> ResourceResponse:
+    """Substitui todos os metadados de um recurso existente"""
+    return save_resource(update(Resource).where(Resource.id == resource_id), payload)
+
+
+@app.delete(
+    "/api/recursos/{id}",
+    tags=["Recursos"],
+    status_code=204,
+    responses={404: {"description": "Recurso não encontrado."}},
+)
+def delete_resource(resource_id: ResourceId) -> None:
+    """Exclui um recurso do catálogo"""
+    with Session(get_engine()) as session, session.begin():
+        deleted_id = session.scalar(
+            delete(Resource).where(Resource.id == resource_id).returning(Resource.id)
+        )
+        if deleted_id is None:
+            raise HTTPException(status_code=404, detail="Recurso não encontrado.")

@@ -23,4 +23,6 @@ def resource_store(monkeypatch: pytest.MonkeyPatch) -> Iterator[Connection]:
             "CREATE TEMP TABLE resources (LIKE public.resources INCLUDING ALL) ON COMMIT DROP"
         ))
         monkeypatch.setattr(main, "get_engine", lambda: connection)
-        yield connection
+        # Endpoint rollbacks stay inside their own savepoints.
+        with connection.begin_nested():
+            yield connection
