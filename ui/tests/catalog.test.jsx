@@ -59,7 +59,7 @@ test("lista recursos, aplica e limpa filtros e restaura a seleção pela URL", a
   const view = renderCatalog("/?pagina=2");
 
   await screen.findByRole("link", { name: energyText.titulo });
-  expect(screen.getByText("Exibindo 1 de 6 recursos")).toBeTruthy();
+  expect(screen.getByText("Exibindo 1 de 6 recursos (A-Z)")).toBeTruthy();
   await user.type(screen.getByRole("searchbox"), "saneamento");
   const topic = screen.getByRole("option", { name: "Selecione o tema" }).closest("select");
   const format = screen.getByRole("option", { name: "Selecione o formato" }).closest("select");
@@ -68,7 +68,7 @@ test("lista recursos, aplica e limpa filtros e restaura a seleção pela URL", a
   await user.click(screen.getByRole("button", { name: "Aplicar filtros" }));
 
   await screen.findByRole("link", { name: waterVideo.titulo });
-  expect(screen.getByText("Exibindo 1 de 1 recursos")).toBeTruthy();
+  expect(screen.getByText("Exibindo 1 de 1 recursos (A-Z)")).toBeTruthy();
   expect(screen.queryByRole("link", { name: energyText.titulo })).toBeNull();
   expect(view.router.state.location.search).toBe(filteredQuery);
 
@@ -79,7 +79,7 @@ test("lista recursos, aplica e limpa filtros e restaura a seleção pela URL", a
   expect(screen.getByRole("option", { name: "Água" }).selected).toBe(true);
   expect(screen.getByRole("option", { name: "Vídeo" }).selected).toBe(true);
   await user.click(screen.getByRole("button", { name: "Limpar filtros" }));
-  await screen.findByText("Exibindo 3 de 3 recursos");
+  await screen.findByText("Exibindo 3 de 3 recursos (A-Z)");
   expect(router.state.location.search).toBe("");
 });
 

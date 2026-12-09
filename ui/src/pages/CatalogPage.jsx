@@ -122,7 +122,7 @@ function CatalogResults({ query, navigationKey }) {
       <div role="status" aria-atomic="true">
         {page && (
           <p className="catalog-result-count">
-            {page.total === 0 ? "Nenhum recurso encontrado." : `Exibindo ${page.itens.length} de ${page.total} recursos`}
+            {page.total === 0 ? "Nenhum recurso encontrado." : `Exibindo ${page.itens.length} de ${page.total} recursos (A-Z)`}
           </p>
         )}
       </div>
