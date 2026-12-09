@@ -1,5 +1,6 @@
 docs/Resumo_Projeto_PCI_WebAPI.pdf
 docs/NOTES.md
+docs/*.docx
 
 .venv/
 __pycache__/
