@@ -29,7 +29,7 @@ O parâmetro `q` busca no título e na descrição sem distinguir maiúsculas de
 
 A API retorna `404` para recurso inexistente, `409` para link já cadastrado e `422` quando o corpo ou os parâmetros são inválidos.
 
-## CRUD (exemplos)
+## Exemplo (POST)
 
 Crie um recurso de demonstração:
 
@@ -39,20 +39,6 @@ resource='{"titulo":"Guia de economia de água","descricao":"Material de demonst
 
 curl -i -fsS -X POST "$base_url/recursos" \
   -H 'Content-Type: application/json' -d "$resource"
-```
-
-Substitua `123` pelo ID retornado. A atualização usa o mesmo JSON com uma descrição revisada.
-
-```sh
-resource_id=123
-curl -fsS "$base_url/recursos?q=guia&tema=agua&formato=texto"
-curl -fsS "$base_url/recursos/$resource_id"
-
-updated_resource=$(printf '%s' "$resource" | sed 's/Material de demonstração/Atividade de demonstração/')
-curl -fsS -X PUT "$base_url/recursos/$resource_id" \
-  -H 'Content-Type: application/json' -d "$updated_resource"
-
-curl -i -fsS -X DELETE "$base_url/recursos/$resource_id"
 ```
 
 ## Testes
